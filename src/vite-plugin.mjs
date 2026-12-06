@@ -27,11 +27,12 @@ function buildVirtualModuleCode(specifier) {
     return [
       `const m = window.__GROVE_HOST_MODULES__[${safeKey}];`,
       `export const {`,
-      `  Fragment, StrictMode, Suspense, lazy, memo, forwardRef, createContext,`,
-      `  useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef,`,
-      `  useReducer, useContext, useId, useTransition, useDeferredValue,`,
-      `  useImperativeHandle, useSyncExternalStore, createElement, cloneElement,`,
-      `  isValidElement, Children, Component, PureComponent, startTransition`,
+      `  Fragment, StrictMode, Suspense, Profiler, lazy, memo, forwardRef, createContext,`,
+      `  use, useState, useEffect, useLayoutEffect, useInsertionEffect, useMemo, useCallback,`,
+      `  useRef, useReducer, useContext, useId, useDebugValue, useTransition, useDeferredValue,`,
+      `  useImperativeHandle, useSyncExternalStore, useActionState, useOptimistic,`,
+      `  createElement, cloneElement, createRef, isValidElement, Children, Component,`,
+      `  PureComponent, startTransition, cache, version`,
       `} = m;`,
       `export default m;`,
     ].join('\n');
