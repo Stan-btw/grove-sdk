@@ -10,7 +10,7 @@
 
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, lstatSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, lstatSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
@@ -138,9 +138,15 @@ export function linkExtensionDir(extDir) {
   return { id: manifest.id, dest };
 }
 
-// Run as CLI when invoked directly
-const invokedAsCli =
-  process.argv[1] && path.resolve(process.argv[1]).endsWith('grove-ext.mjs');
+// Run as CLI when invoked directly (resolving symlinks created by npm/npx .bin)
+const invokedAsCli = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]).endsWith('grove-ext.mjs');
+  } catch {
+    return path.resolve(process.argv[1]).endsWith('grove-ext.mjs');
+  }
+})();
 
 if (invokedAsCli) {
   const [, , cmd, dirArg = '.', ...rest] = process.argv;

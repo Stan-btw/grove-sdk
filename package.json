@@ -1,6 +1,6 @@
 {
   "name": "@grove/sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "SDK, Vite build plugin, and .grovepack CLI for external Grove extensions",
   "type": "module",
   "main": "./src/index.mjs",
